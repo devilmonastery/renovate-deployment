@@ -59,7 +59,8 @@ stringData:
         "^GOPATH=/home/renovate/go GOCACHE=/home/renovate/.cache/go-build GOMODCACHE=/home/renovate/go/pkg/mod GOPRIVATE='github\\.com/devilmonastery/\\*' make generate$",
         "^GOPRIVATE='github\\.com/devilmonastery/\\*' make generate$",
         "^test ! -f go\\.mod \\|\\| GOPRIVATE='github\\.com/devilmonastery/\\*' GOFLAGS=-mod=mod go mod download all$",
-        "^if test ! -f Makefile \\|\\| ! make -pq 2>/dev/null \\| grep -q '\\^generate:'; then echo 'infracode: no generate target, skipping'; else GOPRIVATE='github\\.com/devilmonastery/\\*' GOFLAGS=-mod=mod make generate; fi$"
+        "^if test ! -f Makefile \\|\\| ! make -pq 2>/dev/null \\| grep -q '\\^generate:'; then echo 'infracode: no generate target, skipping'; else GOPRIVATE='github\\.com/devilmonastery/\\*' GOFLAGS=-mod=mod make generate; fi$",
+        "^if grep \\-q 'github\\.com/a\\-h/templ v' go\\.mod 2>/dev/null \\&\\& test \\-d web/templates; then go run github\\.com/a\\-h/templ/cmd/templ@\\$\\(grep \\-m1 'github\\.com/a\\-h/templ v' go\\.mod \\| awk '\\{print \\$2\\}'\\) generate \\./web/templates/; fi$"
       ],
       "commitMessagePrefix": "chore:",
       "semanticCommits": "enabled",
@@ -104,6 +105,20 @@ stringData:
             "github.com/devilmonastery/env-k8s-home"
           ],
           "automerge": false
+        },
+        {
+          "description": "Regenerate templ-generated Go code after a templ runtime bump",
+          "matchManagers": ["gomod"],
+          "matchPackageNames": ["github.com/a-h/templ"],
+          "postUpgradeTasks": {
+            "commands": [
+              "test -n \"${GITHUB_TOKEN:-}\" && printf 'machine github.com\\nlogin x-oauth-basic\\npassword %s\\nmachine api.github.com\\nlogin x-oauth-basic\\npassword %s\\n' \"$GITHUB_TOKEN\" \"$GITHUB_TOKEN\" > \"${HOME:-/tmp}/.netrc\" && chmod 60 \"${HOME:-/tmp}/.netrc\" || true",
+              "test ! -f go.mod || GOPRIVATE='github.com/devilmonastery/*' GOFLAGS=-mod=mod go mod download all",
+              "if grep -q 'github.com/a-h/templ v' go.mod 2>/dev/null && test -d web/templates; then go run github.com/a-h/templ/cmd/templ@$(grep -m1 'github.com/a-h/templ v' go.mod | awk '{print $2}') generate ./web/templates/; fi",
+              "if test ! -f Makefile || ! make -pq 2>/dev/null | grep -q '^generate:'; then echo 'infracode: no generate target, skipping'; else GOPRIVATE='github.com/devilmonastery/*' GOFLAGS=-mod=mod make generate; fi"
+            ],
+            "executionMode": "branch"
+          }
         }
       ],
       "gomod": {
@@ -116,7 +131,9 @@ stringData:
         "managerFilePatterns": ["/(^|/)[^/]*\\.ya?ml$/"],
         "ignorePaths": [
           "**/secrets/**",
-          "**/.infracode/**"
+          "**/.infracode/**",
+          "**/testdata/**",
+          "**/infracode/**"
         ]
       }
     }
