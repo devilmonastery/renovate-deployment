@@ -155,7 +155,7 @@ spec:
           restartPolicy: Never
           initContainers:
             - name: netrc
-              image: "registry.local.rothwell.us/devilmonastery/renovate-worker:44.33.2-worker-6"
+              image: "registry.local.rothwell.us/devilmonastery/renovate-worker:44.33.2-worker-6@sha256:9fce3b73fd1027d8c8ffa3e067f9a6d1cdd9010e279e0776233fe57f91be67ba"
               imagePullPolicy: IfNotPresent
               command:
                 - sh
@@ -189,7 +189,7 @@ spec:
                   mountPath: /netrc
           containers:
             - name: renovate
-              image: "registry.local.rothwell.us/devilmonastery/renovate-worker:44.33.2-worker-6"
+              image: "registry.local.rothwell.us/devilmonastery/renovate-worker:44.33.2-worker-6@sha256:9fce3b73fd1027d8c8ffa3e067f9a6d1cdd9010e279e0776233fe57f91be67ba"
               imagePullPolicy: IfNotPresent
               volumeMounts:
                 - name: config-volume
