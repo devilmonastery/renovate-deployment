@@ -119,6 +119,23 @@ stringData:
             ],
             "executionMode": "branch"
           }
+        },
+        {
+          "description": "Hold chromedp at 0.14.x: v0.15+ removed NewRemoteAllocator/renamed ListenTarget; daisybot scraper needs a deliberate migration first",
+          "matchRepositories": ["devilmonastery/daisybot"],
+          "matchManagers": ["gomod"],
+          "matchPackageNames": [
+            "github.com/chromedp/chromedp",
+            "github.com/chromedp/cdproto"
+          ],
+          "allowedVersions": "/^0\\.14\\./"
+        },
+        {
+          "description": "env-k8s-home environments/ are plan-generated; image updates happen by editing the plan, direct file edits would be overwritten on next generate",
+          "matchRepositories": ["devilmonastery/env-k8s-home"],
+          "matchManagers": ["kubernetes"],
+          "matchFileNames": ["environments/**/*.yaml"],
+          "enabled": false
         }
       ],
       "gomod": {
