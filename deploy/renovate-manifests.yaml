@@ -43,7 +43,8 @@ stringData:
         "devilmonastery/homewiki",
         "devilmonastery/infracode",
         "devilmonastery/kube-web-view",
-        "devilmonastery/renovate-deployment"
+        "devilmonastery/renovate-deployment",
+        "devilmonastery/woodpecker-ci-service"
       ],
       "onboarding": false,
       "requireConfig": "optional",
