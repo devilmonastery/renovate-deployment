@@ -228,6 +228,12 @@ spec:
                   value: /home/renovate/go/pkg/mod
                 - name: GOCACHE
                   value: /home/renovate/.cache/go-build
+                # Public modules resolve through the NAS Athens cache first
+                # (it mirrors proxy.golang.org); private devilmonastery
+                # modules bypass it via GOPRIVATE and use the materialized
+                # netrc directly.
+                - name: GOPROXY
+                  value: https://athens.local.rothwell.us,direct
               envFrom:
               securityContext:
                 capabilities:
