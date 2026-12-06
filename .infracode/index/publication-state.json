@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "paths": {
+    ".drone.yml": {
+      "scope": {
+        "workflow": "render"
+      },
+      "producer": "cicd.drone.pipeline",
+      "artifact": "cicd.drone/pipeline:.drone.yml",
+      "sha256": "2e0b91c36581f65d39d052eb89728bfd9a6f82aa0c26111eb5c10ed80a232b99"
+    },
+    ".gitattributes": {
+      "scope": {
+        "workflow": "render"
+      },
+      "producer": "infracode",
+      "artifact": "infracode/generated-attributes:.gitattributes",
+      "sha256": "6d316e2a3100090217e8b87ec754ec309bc4e6ab0c01c4fa48729daffc577242"
+    },
+    ".infracode/.drone.yml": {
+      "scope": {
+        "workflow": "render"
+      },
+      "producer": "cicd.drone.pipeline",
+      "artifact": "cicd.drone/pipeline:.drone.yml",
+      "sha256": "2e0b91c36581f65d39d052eb89728bfd9a6f82aa0c26111eb5c10ed80a232b99"
+    },
+    ".infracode/Makefile.infracode": {
+      "scope": {
+        "workflow": "render"
+      },
+      "producer": "makefile.Makefile.infracode",
+      "artifact": "makefile/handoff:Makefile.infracode",
+      "sha256": "38caf16116bc563493a9e667842bb649dabdb68d51ca6a4498b1f45ade1c1612"
+    },
+    ".infracode/README.md": {
+      "scope": {
+        "workflow": "render"
+      },
+      "producer": "infracode",
+      "artifact": "infracode/generated-index:.infracode/README.md",
+      "sha256": "f732aa8714ee8dfcbc64f868be1c8b07004f21337ae26d53c154596be5a596f5"
+    },
+    ".infracode/index/artifacts.jsonl": {
+      "scope": {
+        "workflow": "render"
+      },
+      "producer": "infracode",
+      "artifact": "infracode/generated-index:.infracode/index/artifacts.jsonl",
+      "sha256": "9f4830ba882790c67fceec2e7e5e99071af33be8fb7f27a36b270d1ca3dd5826"
+    },
+    ".infracode/index/ownership.json": {
+      "scope": {
+        "workflow": "render"
+      },
+      "producer": "infracode",
+      "artifact": "infracode/generated-index:.infracode/index/ownership.json",
+      "sha256": "9eb30e355a596c4fa6e4499d773c2d31031c1ca59e09b3f91baf5536ffec7636"
+    },
+    ".infracode/index/publications.jsonl": {
+      "scope": {
+        "workflow": "render"
+      },
+      "producer": "infracode",
+      "artifact": "infracode/generated-index:.infracode/index/publications.jsonl",
+      "sha256": "c085b8d74fe0577a3138a10ff5f30c730cf158b01d54121822c6834b4ac51b33"
+    },
+    ".infracode/index/reducers.json": {
+      "scope": {
+        "workflow": "render"
+      },
+      "producer": "infracode",
+      "artifact": "infracode/generated-index:.infracode/index/reducers.json",
+      "sha256": "d13460968ab6ecc7fb2eb238dc04f86abd6cdaf57d32558fff12718f36e86184"
+    },
+    ".infracode/manifest.json": {
+      "scope": {
+        "workflow": "render"
+      },
+      "producer": "infracode",
+      "artifact": "infracode/generated-index:.infracode/manifest.json",
+      "sha256": "477cecb4e845c8e76b9d3a9461ee10835b4727cb2617ed2ba2f903dfa27cfaff"
+    },
+    "Makefile.infracode": {
+      "scope": {
+        "workflow": "render"
+      },
+      "producer": "makefile.Makefile.infracode",
+      "artifact": "makefile/handoff:Makefile.infracode",
+      "sha256": "38caf16116bc563493a9e667842bb649dabdb68d51ca6a4498b1f45ade1c1612"
+    },
+    "renovate.json": {
+      "scope": {
+        "workflow": "render"
+      },
+      "producer": "renovate.root",
+      "artifact": "renovate/root:renovate.json",
+      "sha256": "8a5015b2fd0148ffc47dbd894825a17f0014c9b65e035653b1f45cf108a6711f"
+    }
+  }
+}
