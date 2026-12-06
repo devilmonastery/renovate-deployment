@@ -34,7 +34,6 @@ stringData:
       "endpoint": "https://api.github.com/",
       "autodiscover": false,
       "repositories": [
-        "devilmonastery/argo-root",
         "devilmonastery/configs",
         "devilmonastery/daisybot",
         "devilmonastery/dashboards",
