@@ -39,6 +39,14 @@ RUN chown -R 1000:1000 /home/ubuntu \
  && mkdir -p /home/ubuntu/.cache/go-build /home/ubuntu/go \
  && chown 1000:1000 /home/ubuntu/.cache /home/ubuntu/go
 
+# /home/ubuntu/go is a containerbase symlink into /tmp/containerbase/cache/go,
+# and Renovate strips GOPATH/GOMODCACHE/GOCACHE from spawned commands and pins
+# HOME=/home/ubuntu for them. The cache root ships root-owned, so materialize
+# the target and hand the whole tree to the runtime user; otherwise go fails
+# with "could not create module cache: mkdir /home/ubuntu/go/pkg/mod".
+RUN mkdir -p /tmp/containerbase/cache/go \
+ && chown -R 1000:1000 /tmp/containerbase
+
 USER 1000
 
 ENV PATH="/usr/local/go/bin:${PATH}"
