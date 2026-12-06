@@ -58,6 +58,7 @@ stringData:
       "allowedCommands": [
         "^test -n \"\\$\\{GITHUB_TOKEN",
         "^GOPATH=/home/renovate/go GOCACHE=/home/renovate/.cache/go-build GOMODCACHE=/home/renovate/go/pkg/mod GOPRIVATE='github\\.com/devilmonastery/\\*' make generate$",
+        "^GOPRIVATE='github\\.com/devilmonastery/\\*' make generate$",
         "^test ! -f go\\.mod \\|\\| GOPRIVATE='github\\.com/devilmonastery/\\*' GOFLAGS=-mod=mod go mod download all$",
         "^if test ! -f Makefile \\|\\| ! make -pq 2>/dev/null \\| grep -q '\\^generate:'; then echo 'infracode: no generate target, skipping'; else GOPRIVATE='github\\.com/devilmonastery/\\*' GOFLAGS=-mod=mod make generate; fi$"
       ],
@@ -86,11 +87,11 @@ stringData:
         },
         {
           "description": "Trusted packages - create PRs for manual review",
-          "matchPackagePatterns": [
-            "^prometheus-community/",
-            "^traefik/",
-            "^jetstack/",
-            "^metallb/"
+          "matchPackageNames": [
+            "/^prometheus-community//",
+            "/^traefik//",
+            "/^jetstack//",
+            "/^metallb//"
           ],
           "matchUpdateTypes": ["minor", "patch"],
           "automerge": false,
@@ -107,15 +108,16 @@ stringData:
         }
       ],
       "gomod": {
-        "fileMatch": ["(^|/)go\\.mod$"]
+        "managerFilePatterns": ["/(^|/)go\\.mod$/"]
       },
       "helm-values": {
-        "fileMatch": ["(^|/)values\\.ya?ml$"]
+        "managerFilePatterns": ["/(^|/)values\\.ya?ml$/"]
       },
       "kubernetes": {
-        "fileMatch": ["(^|/)[^/]*\\.ya?ml$"],
+        "managerFilePatterns": ["/(^|/)[^/]*\\.ya?ml$/"],
         "ignorePaths": [
-          "**/secrets/**"
+          "**/secrets/**",
+          "**/.infracode/**"
         ]
       }
     }
@@ -153,7 +155,7 @@ spec:
           restartPolicy: Never
           initContainers:
             - name: netrc
-              image: "registry.local.rothwell.us/devilmonastery/renovate-worker:44.33.2-worker-4"
+              image: "registry.local.rothwell.us/devilmonastery/renovate-worker:44.33.2-worker-5"
               imagePullPolicy: IfNotPresent
               command:
                 - sh
@@ -187,7 +189,7 @@ spec:
                   mountPath: /netrc
           containers:
             - name: renovate
-              image: "registry.local.rothwell.us/devilmonastery/renovate-worker:44.33.2-worker-4"
+              image: "registry.local.rothwell.us/devilmonastery/renovate-worker:44.33.2-worker-5"
               imagePullPolicy: IfNotPresent
               volumeMounts:
                 - name: config-volume
@@ -211,6 +213,21 @@ spec:
                       name: renovate-github-token
                 - name: GOPRIVATE
                   value: github.com/devilmonastery/*
+                # Use the Go toolchain baked into the worker image for
+                # artifact updates instead of containerbase install-tool,
+                # which needs egress to download a toolchain per request.
+                - name: RENOVATE_BINARY_SOURCE
+                  value: global
+                - name: GOTOOLCHAIN
+                  value: local
+                # Explicit writable Go cache locations (owned by uid 1000 in
+                # the image); relies on nothing outside the image filesystem.
+                - name: GOPATH
+                  value: /home/renovate/go
+                - name: GOMODCACHE
+                  value: /home/renovate/go/pkg/mod
+                - name: GOCACHE
+                  value: /home/renovate/.cache/go-build
               envFrom:
               securityContext:
                 capabilities:
