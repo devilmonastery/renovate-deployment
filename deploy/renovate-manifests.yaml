@@ -39,7 +39,6 @@ stringData:
         "devilmonastery/daisybot",
         "devilmonastery/dashboards",
         "devilmonastery/env-k8s-home",
-        "devilmonastery/financial-exporter",
         "devilmonastery/hivemind",
         "devilmonastery/homewiki",
         "devilmonastery/infracode",
@@ -57,7 +56,9 @@ stringData:
       "allowShellExecutorForPostUpgradeCommands": true,
       "allowedCommands": [
         "^test -n \"\\$\\{GITHUB_TOKEN",
-        "^GOPATH=/home/renovate/go GOCACHE=/home/renovate/.cache/go-build GOMODCACHE=/home/renovate/go/pkg/mod GOPRIVATE='github\\.com/devilmonastery/\\*' make generate$"
+        "^GOPATH=/home/renovate/go GOCACHE=/home/renovate/.cache/go-build GOMODCACHE=/home/renovate/go/pkg/mod GOPRIVATE='github\\.com/devilmonastery/\\*' make generate$",
+        "^test ! -f go\\.mod \\|\\| GOPRIVATE='github\\.com/devilmonastery/\\*' GOFLAGS=-mod=mod go mod download all$",
+        "^if test ! -f Makefile \\|\\| ! make -pq 2>/dev/null \\| grep -q '\\^generate:'; then echo 'infracode: no generate target, skipping'; else GOPRIVATE='github\\.com/devilmonastery/\\*' GOFLAGS=-mod=mod make generate; fi$"
       ],
       "commitMessagePrefix": "chore:",
       "semanticCommits": "enabled",
