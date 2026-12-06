@@ -128,7 +128,8 @@ stringData:
             "github.com/chromedp/chromedp",
             "github.com/chromedp/cdproto"
           ],
-          "allowedVersions": "/^0\\.14\\./"
+          "allowedVersions": "/^0\\.14\\./",
+          "digest": { "enabled": false }
         },
         {
           "description": "env-k8s-home environments/ are plan-generated; image updates happen by editing the plan, direct file edits would be overwritten on next generate",
