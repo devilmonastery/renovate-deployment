@@ -2,4 +2,4 @@
 # Edit source manifests, run `make generate`, and commit the generated artifacts.
 {"id":"cicd.drone/pipeline:.drone.yml","producer":"cicd.drone","route":"cicd.drone/pipeline","routeMode":"mirror","canonicalPath":".drone.yml","paths":[".drone.yml",".infracode/.drone.yml"],"sha256":"2e0b91c36581f65d39d052eb89728bfd9a6f82aa0c26111eb5c10ed80a232b99"}
 {"id":"makefile/handoff:Makefile.infracode","producer":"makefile","route":"makefile/handoff","routeMode":"mirror","canonicalPath":"Makefile.infracode","paths":[".infracode/Makefile.infracode","Makefile.infracode"],"sha256":"38caf16116bc563493a9e667842bb649dabdb68d51ca6a4498b1f45ade1c1612"}
-{"id":"renovate/root:renovate.json","producer":"renovate","route":"renovate/root","routeMode":"direct","canonicalPath":"renovate.json","paths":["renovate.json"],"sha256":"8a5015b2fd0148ffc47dbd894825a17f0014c9b65e035653b1f45cf108a6711f"}
+{"id":"renovate/root:renovate.json","producer":"renovate","route":"renovate/root","routeMode":"direct","canonicalPath":"renovate.json","paths":["renovate.json"],"sha256":"0d38c9121c65430a95c0f629e012aa4dd00d791221ba1d23b073e99d98bb5552"}
