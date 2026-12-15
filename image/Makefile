@@ -11,7 +11,7 @@
 REGISTRY ?= registry.local.rothwell.us/devilmonastery
 IMAGE    ?= renovate-worker
 RENOVATE_BASE_VERSION ?= 44.33.2
-WORKER_BUILD ?= 6
+WORKER_BUILD ?= 7
 TAG      ?= $(RENOVATE_BASE_VERSION)-worker-$(WORKER_BUILD)
 
 GO_VERSION ?=

@@ -18,6 +18,18 @@ RUN wget -q -O /tmp/go.tgz "https://go.dev/dl/go${GO_VERSION}.linux-amd64.tar.gz
  && tar -C /usr/local -xzf /tmp/go.tgz \
  && rm /tmp/go.tgz
 
+# Renovate's helmv3 manager shells out to `helm dependency update` when it
+# walks chart trees (e.g. the vendored zammad subcharts in configs); the base
+# image has no helm binary and the spawn ENOENT crashes the whole run. Pin
+# helm 3.x: renovate targets the helm 3 CLI, not helm 4.
+ARG HELM_VERSION=v3.22.2
+ARG HELM_SHA256=ceb5ab7ba9f8e973a79c23fe68b5932dbf4f943cb2de0679aaf54e68794a9ffd
+RUN wget -q -O /tmp/helm.tgz "https://get.helm.sh/helm-${HELM_VERSION}-linux-amd64.tar.gz" \
+ && echo "${HELM_SHA256}  /tmp/helm.tgz" | sha256sum -c - \
+ && tar -xzf /tmp/helm.tgz -C /tmp \
+ && install /tmp/linux-amd64/helm /usr/local/bin/helm \
+ && rm -rf /tmp/helm.tgz /tmp/linux-amd64
+
 # Private Go modules are fetched with a token: insteadOf rewrites the SSH
 # form of github.com URLs to HTTPS, and callers (Drone CI, the worker
 # entrypoint wrapper) materialize a ~/.netrc from the token secret.
