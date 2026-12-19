@@ -1,29 +1,21 @@
 {
   "version": 1,
   "paths": {
-    ".drone.yml": {
-      "scope": {
-        "workflow": "render"
-      },
-      "producer": "cicd.drone.pipeline",
-      "artifact": "cicd.drone/pipeline:.drone.yml",
-      "sha256": "2e0b91c36581f65d39d052eb89728bfd9a6f82aa0c26111eb5c10ed80a232b99"
-    },
     ".gitattributes": {
       "scope": {
         "workflow": "render"
       },
       "producer": "infracode",
       "artifact": "infracode/generated-attributes:.gitattributes",
-      "sha256": "6d316e2a3100090217e8b87ec754ec309bc4e6ab0c01c4fa48729daffc577242"
+      "sha256": "01a944b6a4d893ca8ee074a02b5455a532afdaa9cbd6ce16e8a3a33a84ba95b1"
     },
-    ".infracode/.drone.yml": {
+    ".infracode/.woodpecker.yml": {
       "scope": {
         "workflow": "render"
       },
-      "producer": "cicd.drone.pipeline",
-      "artifact": "cicd.drone/pipeline:.drone.yml",
-      "sha256": "2e0b91c36581f65d39d052eb89728bfd9a6f82aa0c26111eb5c10ed80a232b99"
+      "producer": "cicd.woodpecker.pipeline",
+      "artifact": "cicd.woodpecker/pipeline:.woodpecker.yml",
+      "sha256": "fb39d421ef928d7b44010e7c40a4bdbba9641fbb3707ceaf4da3b98f125a48f7"
     },
     ".infracode/Makefile.infracode": {
       "scope": {
@@ -47,7 +39,7 @@
       },
       "producer": "infracode",
       "artifact": "infracode/generated-index:.infracode/index/artifacts.jsonl",
-      "sha256": "44f2a8acfaa82626b8298632117bc0576ed4c362e032eaab2d76e070348bcf53"
+      "sha256": "81436dcb7e5551206380ffc37f6877190ce8132222edb0554e21ffee0adfdf92"
     },
     ".infracode/index/ownership.json": {
       "scope": {
@@ -55,7 +47,7 @@
       },
       "producer": "infracode",
       "artifact": "infracode/generated-index:.infracode/index/ownership.json",
-      "sha256": "9eb30e355a596c4fa6e4499d773c2d31031c1ca59e09b3f91baf5536ffec7636"
+      "sha256": "633f0f9f17aa99bc8a6da5b21a7eb569ab762a93c298f275e4daf4ac3088f74b"
     },
     ".infracode/index/publications.jsonl": {
       "scope": {
@@ -63,7 +55,7 @@
       },
       "producer": "infracode",
       "artifact": "infracode/generated-index:.infracode/index/publications.jsonl",
-      "sha256": "c085b8d74fe0577a3138a10ff5f30c730cf158b01d54121822c6834b4ac51b33"
+      "sha256": "6d5cc2d49ff0fa7efad42116abd60394f38e591525715690b46f69a4048c8b81"
     },
     ".infracode/index/reducers.json": {
       "scope": {
@@ -81,6 +73,14 @@
       "artifact": "infracode/generated-index:.infracode/manifest.json",
       "sha256": "477cecb4e845c8e76b9d3a9461ee10835b4727cb2617ed2ba2f903dfa27cfaff"
     },
+    ".woodpecker.yml": {
+      "scope": {
+        "workflow": "render"
+      },
+      "producer": "cicd.woodpecker.pipeline",
+      "artifact": "cicd.woodpecker/pipeline:.woodpecker.yml",
+      "sha256": "fb39d421ef928d7b44010e7c40a4bdbba9641fbb3707ceaf4da3b98f125a48f7"
+    },
     "Makefile.infracode": {
       "scope": {
         "workflow": "render"
@@ -95,7 +95,7 @@
       },
       "producer": "renovate.root",
       "artifact": "renovate/root:renovate.json",
-      "sha256": "0d38c9121c65430a95c0f629e012aa4dd00d791221ba1d23b073e99d98bb5552"
+      "sha256": "4fb1b670e989642806d16875f68cd250a7e94301c4ebdec97ff4f1f8d23816e4"
     }
   }
 }
