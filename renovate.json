@@ -5,9 +5,9 @@
   "prHourlyLimit": 2,
   "prConcurrentLimit": 4,
   "ignorePaths": [
-    ".drone.yml",
     ".gitattributes",
     ".infracode/**",
+    ".woodpecker.yml",
     "Makefile.infracode",
     "renovate.json"
   ],

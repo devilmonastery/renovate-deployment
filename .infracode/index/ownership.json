@@ -2,9 +2,9 @@
 # Edit source manifests, run `make generate`, and commit the generated artifacts.
 {
   "paths": {
-    ".drone.yml": "cicd.drone/pipeline:.drone.yml",
-    ".infracode/.drone.yml": "cicd.drone/pipeline:.drone.yml",
+    ".infracode/.woodpecker.yml": "cicd.woodpecker/pipeline:.woodpecker.yml",
     ".infracode/Makefile.infracode": "makefile/handoff:Makefile.infracode",
+    ".woodpecker.yml": "cicd.woodpecker/pipeline:.woodpecker.yml",
     "Makefile.infracode": "makefile/handoff:Makefile.infracode",
     "renovate.json": "renovate/root:renovate.json"
   }
